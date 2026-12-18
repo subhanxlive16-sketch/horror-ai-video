@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b13"><title>HORROR AI STUDIO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090b13;color:#f4f4f8;font:16px system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:22px 17px 40px}.brand{display:flex;align-items:center;gap:12px;margin:8px 0 22px}
+.logo{width:52px;height:52px;border-radius:15px;background:linear-gradient(145deg,#7627ba,#151a38);display:grid;place-items:center;font-size:26px}
+h1{font-size:20px;letter-spacing:1px;margin:0}.sub{color:#9ca3b7;font-size:12px;margin-top:3px}
+.hero{padding:20px;border:1px solid #292d43;border-radius:20px;background:linear-gradient(140deg,#1a1731,#101421);margin-bottom:18px}
+.hero h2{margin:0 0 7px;font-size:22px}.hero p{margin:0;color:#b9bdd0;font-size:14px;line-height:1.5}
+label{display:block;font-weight:650;margin:17px 0 8px;font-size:14px}
+textarea,select,input{width:100%;background:#141827;border:1px solid #30364d;color:#fff;border-radius:12px;padding:13px;font:inherit}
+textarea{min-height:120px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:12px;padding:14px;background:#292e42;color:#fff;font-weight:650;font-size:14px}
+button.selected{background:#5929a4;outline:1px solid #a77bff}.primary{width:100%;margin-top:22px;background:linear-gradient(90deg,#7738c9,#4934a5);font-size:16px;padding:16px}
+.note{font-size:12px;color:#aeb3c6;line-height:1.55;margin-top:15px}.status{display:none;margin-top:15px;padding:13px;border-radius:12px;background:#172238;color:#d9e4ff;font-size:13px;line-height:1.5}
+.footer{text-align:center;color:#737b92;font-size:11px;margin-top:25px}
+</style></head><body><main>
+<div class="brand"><div class="logo">◈</div><div><h1>HORROR AI STUDIO</h1><div class="sub">PERSONAL VIDEO CREATOR</div></div></div>
+<section class="hero"><h2>Turn your prompt into a story.</h2><p>Set the duration, narration voice and visual style. Your project settings will be prepared here.</p></section>
+<label for="prompt">YOUR VIDEO PROMPT</label>
+<textarea id="prompt" placeholder="Example: Create a realistic documentary about an abandoned American town..."></textarea>
+<label>VIDEO DURATION</label><div class="grid" id="durations">
+<button class="selected" data-v="40 seconds">40 sec</button><button data-v="1 minute">1 min</button>
+<button data-v="5 minutes">5 min</button><button data-v="10 minutes">10 min</button>
+<button data-v="15 minutes">15 min</button><button data-v="20 minutes">20 min</button></div>
+<label for="voice">VOICEOVER</label><select id="voice"><option>Adam (if available from connected provider)</option><option>Alex (if available from connected provider)</option><option>Other available voice</option></select>
+<label for="style">VIDEO STYLE</label><select id="style"><option>Realistic documentary</option><option>Cinematic horror</option><option>3D animation</option><option>Historical documentary</option></select>
+<label for="format">VIDEO FORMAT</label><select id="format"><option>16:9 — YouTube long video</option><option>9:16 — YouTube Shorts</option><option>1:1 — Square</option></select>
+<button class="primary" id="generate">PREPARE VIDEO PROJECT</button>
+<div class="status" id="status"></div>
+<p class="note"><b>Prototype notice:</b> This app screen is ready, but AI video and voice generation are not connected yet. A real generator needs a video-generation provider and a text-to-speech provider. Provider voice names such as Adam or Alex may not be available everywhere. This prototype does not claim unlimited free generation.</p>
+<div class="footer">HORROR AI STUDIO • PERSONAL EDITION • v0.1</div>
+</main><script>
+let duration="40 seconds";
+document.querySelectorAll("#durations button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("#durations button").forEach(x=>x.classList.remove("selected"));
+ b.classList.add("selected");duration=b.dataset.v;
+}));
+document.getElementById("generate").addEventListener("click",()=>{
+ const p=document.getElementById("prompt").value.trim(),s=document.getElementById("status");
+ s.style.display="block";
+ if(!p){s.textContent="Please enter a video prompt first.";return;}
+ const project={prompt:p,duration,voice:document.getElementById("voice").value,style:document.getElementById("style").value,format:document.getElementById("format").value};
+ s.textContent="Project settings prepared. AI generation is not connected in this prototype. Save these settings and connect a compatible generation service to create the MP4.";
+ try{localStorage.setItem("horror-ai-last-project",JSON.stringify(project));}catch(e){}
+});
+</script></body></html>
